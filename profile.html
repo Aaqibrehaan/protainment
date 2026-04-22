@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Profile</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body class="entertainment">
+    <nav>
+      <div class="container">
+        <div class="logo-container">
+          <img
+            src="./images/logo.png"
+            alt="Protainment Logo"
+            class="logo-img"
+          />
+          <span class="logo-text">Protainment</span>
+        </div>
+        <button class="btn btn-primary" onclick="goHome()">Home</button>
+      </div>
+    </nav>
+
+    <main class="profile-main">
+      <div class="ig-container">
+        <div class="ig-profile-header">
+          <div class="ig-profile-pic">
+            <label
+              for="profilePicInput"
+              style="cursor: pointer"
+              title="Change Profile Photo"
+            >
+              <div class="ig-story-ring">
+                <img
+                  src="./images/profile-1.jpg"
+                  alt="Profile"
+                  id="mainProfilePic"
+                />
+              </div>
+            </label>
+            <input
+              type="file"
+              id="profilePicInput"
+              accept="image/*"
+              style="display: none"
+            />
+          </div>
+
+          <div class="ig-profile-details">
+            <div class="ig-header-top">
+              <h2 class="ig-username" id="pUsername">@username</h2>
+              <button class="ig-btn">Edit profile</button>
+              <button class="ig-btn">View archive</button>
+              <i class="fa-solid fa-gear ig-settings-icon"></i>
+            </div>
+
+            <div class="ig-stats">
+              <span><b id="postCount">0</b> posts</span>
+              <span><b>1,245</b> followers</span>
+              <span><b>890</b> following</span>
+            </div>
+
+            <div class="ig-bio">
+              <h4 class="ig-name" id="pName">Name</h4>
+              <p>
+                Welcome to my world 🌍<br />Coding | Design | Life<br />👇 Click
+                the link below
+              </p>
+              <a href="#" class="ig-link">linktr.ee/myprofile</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="ig-highlights">
+          <div class="ig-highlight-item">
+            <div class="ig-highlight-img">
+              <img src="./images/charminar.jpg" alt="Travel" />
+            </div>
+            <span>Travel</span>
+          </div>
+          <div class="ig-highlight-item">
+            <div class="ig-highlight-img">
+              <img src="./images/taj mahal.jpg" alt="Food" />
+            </div>
+            <span>Food</span>
+          </div>
+          <div class="ig-highlight-item">
+            <div class="ig-highlight-img">
+              <img src="./images/qutub minar.jpg" alt="Gym" />
+            </div>
+            <span>Gym</span>
+          </div>
+          <div class="ig-highlight-item">
+            <div class="ig-highlight-img"><i class="fa-solid fa-plus"></i></div>
+            <span>New</span>
+          </div>
+        </div>
+
+        <div class="ig-tabs">
+          <div class="ig-tab active">
+            <i class="fa-solid fa-table-cells"></i> POSTS
+          </div>
+          <div class="ig-tab">
+            <i class="fa-solid fa-clapperboard"></i> REELS
+          </div>
+          <div class="ig-tab"><i class="fa-regular fa-bookmark"></i> SAVED</div>
+          <div class="ig-tab"><i class="fa-solid fa-user-tag"></i> TAGGED</div>
+        </div>
+
+        <div class="ig-posts-grid" id="userPosts"></div>
+      </div>
+    </main>
+
+    <script src="profile.js"></script>
+  </body>
+</html>

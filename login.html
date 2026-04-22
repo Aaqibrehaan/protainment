@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>nokoSocial - Login & Signup</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="auth.css" />
+  </head>
+  <body class="entertainment">
+    <nav>
+      <div class="container">
+        <!-- <h2 class="log">Protainment</h2> -->
+        <div class="logo-container">
+          <img
+            src="./images/logo.png"
+            alt="Protainment Logo"
+            class="logo-img"
+          />
+          <span class="logo-text">Protainment</span>
+        </div>
+      </div>
+    </nav>
+
+    <main class="auth-container">
+      <div class="card auth-card">
+        <div class="auth-toggle">
+          <button id="loginTab" class="active">Login</button>
+          <button id="signupTab">Signup</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="auth-form">
+          <h2>Welcome Back</h2>
+          <p class="text-muted">Enter your details to stay connected</p>
+          <div class="input-group">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" placeholder="Email" required />
+          </div>
+          <div class="input-group">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" placeholder="Password" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Login</button>
+          <a href="#" class="text-muted">Forgot Password?</a>
+        </form>
+
+        <!-- Signup Form (Hidden by default) -->
+        <form id="signupForm" class="auth-form" style="display: none">
+          <h2>Create Account</h2>
+          <p class="text-muted">Join the nokoSocial community</p>
+          <div class="input-group">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" placeholder="Full Name" required />
+          </div>
+          <div class="input-group">
+            <i class="fa-solid fa-at"></i>
+            <input type="text" placeholder="Username" required />
+          </div>
+          <div class="input-group">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" placeholder="Email" required />
+          </div>
+          <div class="input-group">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" placeholder="Password" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Sign Up</button>
+        </form>
+      </div>
+    </main>
+
+    <script>
+      // 🔁 TOGGLE
+      const loginTab = document.getElementById("loginTab");
+      const signupTab = document.getElementById("signupTab");
+      const loginForm = document.getElementById("loginForm");
+      const signupForm = document.getElementById("signupForm");
+
+      signupTab.addEventListener("click", () => {
+        signupTab.classList.add("active");
+        loginTab.classList.remove("active");
+        signupForm.style.display = "flex";
+        loginForm.style.display = "none";
+      });
+
+      loginTab.addEventListener("click", () => {
+        loginTab.classList.add("active");
+        signupTab.classList.remove("active");
+        loginForm.style.display = "flex";
+        signupForm.style.display = "none";
+      });
+
+      // ✅ SIGNUP
+      signupForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const inputs = signupForm.querySelectorAll("input");
+
+        const data = {
+          name: inputs[0].value,
+          username: inputs[1].value,
+          email: inputs[2].value,
+          password: inputs[3].value,
+        };
+
+        try {
+          const res = await fetch("http://localhost:5000/signup", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+          });
+
+          const result = await res.json();
+
+          alert("✅ Account Created!");
+
+          // Switch to login
+          loginTab.click();
+        } catch (err) {
+          alert("❌ Signup failed. Is server running?");
+        }
+      });
+
+      // ✅ LOGIN
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const inputs = loginForm.querySelectorAll("input");
+
+        const data = {
+          email: inputs[0].value,
+          password: inputs[1].value,
+        };
+
+        try {
+          const res = await fetch("http://localhost:5000/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+          });
+
+          const result = await res.json();
+
+          if (res.status === 200) {
+            alert("✅ Login Successful");
+
+            localStorage.setItem("loggedIn", "true");
+
+            // store user email (for profile)
+            localStorage.setItem("userEmail", data.email);
+            // store username (we will fetch it after login)
+            localStorage.setItem("username", "");
+
+            window.location.href = "index.html";
+          } else {
+            alert("❌ Invalid Email or Password");
+          }
+        } catch (err) {
+          alert("❌ Server not running");
+        }
+      });
+    </script>
+  </body>
+</html>

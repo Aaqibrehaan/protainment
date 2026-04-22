@@ -1,0 +1,1144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      nokoSocial - Responsive Media Website Using HTML, CSS & JavaScript
+    </title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="entertainment">
+    <nav>
+      <div class="container">
+        <!-- <h2 class="log">Protainment</h2> -->
+        <div class="logo-container">
+          <img
+            src="./images/logo.png"
+            alt="Protainment Logo"
+            class="logo-img"
+          />
+          <span class="logo-text">Protainment</span>
+        </div>
+        <div class="search-bar">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input
+            type="search"
+            placeholder="Search for creators, inspiration, and projects"
+          />
+        </div>
+        <button class="toggle-btn" id="toggleBtn">
+          <span class="circle">
+            <i id="toggleIcon" class="fa-solid"></i>
+          </span>
+          <span class="text">Switch</span>
+        </button>
+
+        <div class="create">
+          <button class="btn btn-primary" onclick="logout()">Logout</button>
+
+          <div class="profile-photo">
+            <img src="./images/profile-1.jpg" />
+          </div>
+        </div>
+      </div>
+    </nav>
+    <!---------------------- MAIN ---------------------->
+    <main>
+      <div class="container">
+        <!-- left -->
+        <div class="left">
+          <a class="profile" onclick="openProfile()">
+            <div class="profile-photo">
+              <img src="/images/profile-1.jpg" />
+            </div>
+            <div class="handle">
+              <h4 id="profileName">Loading...</h4>
+              <p class="text-muted" id="profileUsername">@username</p>
+            </div>
+          </a>
+
+          <!------------------------ sidebar ------------------->
+          <div class="sidebar">
+            <a class="menu-item active">
+              <span><i class="fa-solid fa-house"></i></span>
+              <h3>Home</h3>
+            </a>
+
+            <a class="menu-item">
+              <span><i class="fa-solid fa-compass"></i></span>
+              <h3>Explore</h3>
+            </a>
+
+            <a class="menu-item" id="notifications">
+              <span
+                ><i class="fa-solid fa-bell"
+                  ><small class="notification-count">9+</small></i
+                ></span
+              >
+              <h3>Notifications</h3>
+              <!-- NOTIFICATION POPUP -->
+              <div class="notifications-popup">
+                <div>
+                  <div class="profile-photo">
+                    <img src="./images/profile-2.jpg" alt="" />
+                  </div>
+                  <div class="notification-body">
+                    <b>Koko Benjamin</b> accepted your friend request
+                    <small class="text-muted">2 DAYS AGO</small>
+                  </div>
+                </div>
+                <div>
+                  <div class="profile-photo">
+                    <img src="./images/profile-3.jpg" alt="" />
+                  </div>
+                  <div class="notification-body">
+                    <b>John Doe</b> commented on your post
+                    <small class="text-muted">1 HOUR AGO</small>
+                  </div>
+                </div>
+                <div>
+                  <div class="profile-photo">
+                    <img src="./images/profile-4.jpg" alt="" />
+                  </div>
+                  <div class="notification-body">
+                    <b>Mary Oppong</b> and <b>283 others</b> liked your post
+                    <small class="text-muted">4 MINUTES AGO</small>
+                  </div>
+                </div>
+                <div>
+                  <div class="profile-photo">
+                    <img src="./images/profile-5.jpg" alt="" />
+                  </div>
+                  <div class="notification-body">
+                    <b>Doris Y. Lartey</b> commented on a post you are tagged in
+                    <small class="text-muted">2 DAYS AGO</small>
+                  </div>
+                </div>
+                <div>
+                  <div class="profile-photo">
+                    <img src="./images/profile-6.jpg" alt="" />
+                  </div>
+                  <div class="notification-body">
+                    <b>Donald Trump</b> commented on a post you are tagged in
+                    <small class="text-muted">1 HOUR AGO</small>
+                  </div>
+                </div>
+                <div>
+                  <div class="profile-photo">
+                    <img src="./images/profile-7.jpg" alt="" />
+                  </div>
+                  <div class="notification-body">
+                    <b>Jane Doe</b> commented on your post
+                    <small class="text-muted">1 HOUR AGO</small>
+                  </div>
+                </div>
+              </div>
+              <!-- END OF NOTIFICATION POPUP -->
+            </a>
+            <a class="menu-item" id="messages-notification">
+              <span
+                ><i class="fa-solid fa-envelope"
+                  ><small class="notification-count">6</small></i
+                ></span
+              >
+              <h3>Message</h3>
+            </a>
+            <a class="menu-item">
+              <span><i class="fa-solid fa-bookmark"></i></span>
+              <h3>Bookmarks</h3>
+            </a>
+            <a class="menu-item">
+              <span><i class="fa-solid fa-chart-line"></i></span>
+              <h3>Analytics</h3>
+            </a>
+            <a class="menu-item" id="theme">
+              <span><i class="fa-solid fa-palette"></i></span>
+              <h3>Theme</h3>
+            </a>
+            <a class="menu-item">
+              <span><i class="fa-solid fa-gear"></i></span>
+              <h3>Settings</h3>
+            </a>
+          </div>
+          <!-------------------- END OF SIDEBAR --------------------------->
+          <label for="create-post" class="btn btn-primary">Create Post</label>
+        </div>
+        <!----------------------END OF LEFT----------------->
+
+        <!-- middle -->
+        <div class="middle">
+          <!-------------------- STORIES------------------- -->
+
+          <div class="stories" id="storiesContainer"></div>
+
+          <!-- STORY VIEWER -->
+          <div id="storyViewer" class="story-viewer">
+            <span id="closeStory">✖</span>
+            <img id="storyImage" />
+            <button id="deleteStoryBtn">🗑</button>
+          </div>
+
+          <!-- -------------End of stories---------------- -->
+          <form class="create-post" id="postForm">
+            <div class="profile-photo">
+              <img src="/images/profile-1.jpg" alt="" />
+            </div>
+
+            <input
+              type="text"
+              placeholder="What's on your mind?"
+              id="postText"
+            />
+
+            <!-- NEW -->
+            <div class="upload-section">
+              <label for="postImage" class="btn btn-secondary upload-btn">
+                <i class="fa-solid fa-image"></i> Upload
+              </label>
+
+              <!-- <input type="file" id="postImage" hidden /> -->
+
+              <!-- 👇 ADD THIS HERE -->
+              <div id="uploadChoice" class="upload-choice">
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  onclick="uploadAsStory()"
+                >
+                  Add as Story
+                </button>
+                <button class="btn btn-primary" onclick="uploadAsPost()">
+                  Add as Post
+                </button>
+              </div>
+            </div>
+
+            <input type="file" id="postImage" hidden />
+
+            <div id="imagePreviewContainer" class="image-preview-container">
+              <img id="imagePreview" src="" alt="Preview" />
+              <button type="button" id="removeImage">✖</button>
+            </div>
+          </form>
+          <!-- --------------feeds-------------- -->
+          <!-- -------------feed 1------------- -->
+
+          <div class="feeds">
+            <div class="feed" id="feed-1">
+              <div class="head">
+                <div class="user">
+                  <div class="profile-photo">
+                    <img src="./images/profile-13.jpg" alt="" />
+                  </div>
+                  <div class="info">
+                    <h3>Lana Rose</h3>
+                    <small>Dubai, 15 MINUTES AGO</small>
+                  </div>
+                </div>
+                <span class="edit">
+                  <i class="fa-solid fa-ellipsis"></i>
+                </span>
+              </div>
+              <div class="photo">
+                <img src="./images/feed-1.jpg" />
+              </div>
+              <div class="action-buttons">
+                <div class="interaction-buttons">
+                  <span><i class="fa-regular fa-heart like-btn"></i></span>
+                  <span><i class="fa-regular fa-comment comment-btn"></i></span>
+                  <span><i class="fa-solid fa-share-nodes share-btn"></i></span>
+                </div>
+                <div class="bookmark">
+                  <span><i class="fa-regular fa-bookmark"></i></span>
+                </div>
+              </div>
+
+              <div class="liked-by">
+                <span><img src="./images/profile-10.jpg" /></span>
+                <span><img src="./images/profile-4.jpg" /></span>
+                <span><img src="./images/profile-15.jpg" /></span>
+                <p>Liked by <b>Ernest Achiver</b> and <b>2,323 others</b></p>
+              </div>
+
+              <div class="caption">
+                <p>
+                  <b>Lana Rose</b> Lorem ipsum dolor sit quisquam eius
+                  <span class="harsh-tag">#lifestyle</span>
+                </p>
+              </div>
+              <div class="comments text-muted">View all 277 comments</div>
+            </div>
+            <!-- -----end of feed 1 ---------- -->
+            <!-- -------feed 2---------------- -->
+            <div class="feed" id="feed-2">
+              <div class="head">
+                <div class="user">
+                  <div class="profile-photo">
+                    <img src="./images/profile-15.jpg" alt="" />
+                  </div>
+                  <div class="info">
+                    <h3>Benjamin Dwayne</h3>
+                    <small>Miami, 2 HOURS AGO</small>
+                  </div>
+                </div>
+                <span class="edit">
+                  <i class="fa-solid fa-ellipsis"></i>
+                </span>
+              </div>
+              <div class="photo">
+                <img src="./images/feed-2.jpg" />
+              </div>
+              <div class="action-buttons">
+                <div class="interaction-buttons">
+                  <span><i class="fa-regular fa-heart like-btn"></i></span>
+                  <span><i class="fa-regular fa-comment comment-btn"></i></span>
+                  <span><i class="fa-solid fa-share-nodes share-btn"></i></span>
+                </div>
+                <div class="bookmark">
+                  <span><i class="fa-regular fa-bookmark"></i></span>
+                </div>
+              </div>
+
+              <div class="liked-by">
+                <span><img src="./images/profile-10.jpg" /></span>
+                <span><img src="./images/profile-4.jpg" /></span>
+                <span><img src="./images/profile-15.jpg" /></span>
+                <p>Liked by <b>Ernest Achiver</b> and <b>2,323 others</b></p>
+              </div>
+
+              <div class="caption">
+                <p>
+                  <b>Lana Rose</b> Lorem ipsum dolor sit quisquam eius
+                  <span class="harsh-tag">#lifestyle</span>
+                </p>
+              </div>
+              <div class="comments text-muted">View all 277 comments</div>
+            </div>
+
+            <!-- -----end of feed 2 ---------- -->
+            <!-- -------feed 3  ---------------- -->
+
+            <div class="feed" id="feed-3">
+              <div class="head">
+                <div class="user">
+                  <div class="profile-photo">
+                    <img src="./images/profile-14.jpg" alt="" />
+                  </div>
+                  <div class="info">
+                    <h3>Malik Berry</h3>
+                    <small>Dubai, 1 MINUTES AGO</small>
+                  </div>
+                </div>
+                <span class="edit">
+                  <i class="fa-solid fa-ellipsis"></i>
+                </span>
+              </div>
+              <div class="photo">
+                <img src="./images/feed-3.jpg" />
+              </div>
+              <div class="action-buttons">
+                <div class="interaction-buttons">
+                  <span><i class="fa-regular fa-heart like-btn"></i></span>
+                  <span><i class="fa-regular fa-comment comment-btn"></i></span>
+                  <span><i class="fa-solid fa-share-nodes share-btn"></i></span>
+                </div>
+                <div class="bookmark">
+                  <span><i class="fa-regular fa-bookmark"></i></span>
+                </div>
+              </div>
+
+              <div class="liked-by">
+                <span><img src="./images/profile-10.jpg" /></span>
+                <span><img src="./images/profile-4.jpg" /></span>
+                <span><img src="./images/profile-15.jpg" /></span>
+                <p>Liked by <b>Ernest Achiver</b> and <b>2,323 others</b></p>
+              </div>
+
+              <div class="caption">
+                <p>
+                  <b>Lana Rose</b> Lorem ipsum dolor sit quisquam eius
+                  <span class="harsh-tag">#lifestyle</span>
+                </p>
+              </div>
+              <div class="comments text-muted">View all 277 comments</div>
+            </div>
+
+            <!-- -----end of feed 3 ---------- -->
+            <!-- -------feed 4 ---------------- -->
+
+            <div class="feed" id="feed-4">
+              <div class="head">
+                <div class="user">
+                  <div class="profile-photo">
+                    <img src="./images/profile-16.jpg" alt="" />
+                  </div>
+                  <div class="info">
+                    <h3>Lana Rose</h3>
+                    <small>Dubai, 15 MINUTES AGO</small>
+                  </div>
+                </div>
+                <span class="edit">
+                  <i class="fa-solid fa-ellipsis"></i>
+                </span>
+              </div>
+              <div class="photo">
+                <img src="./images/feed-4.jpg" />
+              </div>
+              <div class="action-buttons">
+                <div class="interaction-buttons">
+                  <span><i class="fa-regular fa-heart like-btn"></i></span>
+                  <span><i class="fa-regular fa-comment comment-btn"></i></span>
+                  <span><i class="fa-solid fa-share-nodes share-btn"></i></span>
+                </div>
+                <div class="bookmark">
+                  <span><i class="fa-regular fa-bookmark"></i></span>
+                </div>
+              </div>
+
+              <div class="liked-by">
+                <span><img src="./images/profile-10.jpg" /></span>
+                <span><img src="./images/profile-4.jpg" /></span>
+                <span><img src="./images/profile-15.jpg" /></span>
+                <p>Liked by <b>Ernest Achiver</b> and <b>2,323 others</b></p>
+              </div>
+
+              <div class="caption">
+                <p>
+                  <b>Lana Rose</b> Lorem ipsum dolor sit quisquam eius
+                  <span class="harsh-tag">#lifestyle</span>
+                </p>
+              </div>
+              <div class="comments text-muted">View all 277 comments</div>
+            </div>
+
+            <!-- -----end of feed 4 ---------- -->
+            <!-- -------feed 5 ---------------- -->
+
+            <div class="feed" id="feed-5">
+              <div class="head">
+                <div class="user">
+                  <div class="profile-photo">
+                    <img src="./images/profile-18.jpg" alt="" />
+                  </div>
+                  <div class="info">
+                    <h3>Chris Brown</h3>
+                    <small>Dubai, 15 MINUTES AGO</small>
+                  </div>
+                </div>
+                <span class="edit">
+                  <i class="fa-solid fa-ellipsis"></i>
+                </span>
+              </div>
+              <div class="photo">
+                <img src="./images/feed-5.jpg" />
+              </div>
+              <div class="action-buttons">
+                <div class="interaction-buttons">
+                  <span><i class="fa-regular fa-heart like-btn"></i></span>
+                  <span><i class="fa-regular fa-comment comment-btn"></i></span>
+                  <span><i class="fa-solid fa-share-nodes share-btn"></i></span>
+                </div>
+                <div class="bookmark">
+                  <span><i class="fa-regular fa-bookmark"></i></span>
+                </div>
+              </div>
+
+              <div class="liked-by">
+                <span><img src="./images/profile-10.jpg" /></span>
+                <span><img src="./images/profile-4.jpg" /></span>
+                <span><img src="./images/profile-15.jpg" /></span>
+                <p>Liked by <b>Ernest Achiver</b> and <b>2,323 others</b></p>
+              </div>
+
+              <div class="caption">
+                <p>
+                  <b>Lana Rose</b> Lorem ipsum dolor sit quisquam eius
+                  <span class="harsh-tag">#lifestyle</span>
+                </p>
+              </div>
+              <div class="comments text-muted">View all 277 comments</div>
+            </div>
+
+            <!-- -----end of feed 5 ---------- -->
+            <!-- -------feed 6 ---------------- -->
+
+            <div class="feed" id="feed-6">
+              <div class="head">
+                <div class="user">
+                  <div class="profile-photo">
+                    <img src="./images/profile-17.jpg" alt="" />
+                  </div>
+                  <div class="info">
+                    <h3>Michael David</h3>
+                    <small>Dubai, 15 MINUTES AGO</small>
+                  </div>
+                </div>
+                <span class="edit">
+                  <i class="fa-solid fa-ellipsis"></i>
+                </span>
+              </div>
+              <div class="photo">
+                <img src="./images/feed-6.jpg" />
+              </div>
+              <div class="action-buttons">
+                <div class="interaction-buttons">
+                  <span><i class="fa-regular fa-heart like-btn"></i></span>
+                  <span><i class="fa-regular fa-comment comment-btn"></i></span>
+                  <span><i class="fa-solid fa-share-nodes share-btn"></i></span>
+                </div>
+                <div class="bookmark">
+                  <span><i class="fa-regular fa-bookmark"></i></span>
+                </div>
+              </div>
+
+              <div class="liked-by">
+                <span><img src="./images/profile-10.jpg" /></span>
+                <span><img src="./images/profile-4.jpg" /></span>
+                <span><img src="./images/profile-15.jpg" /></span>
+                <p>Liked by <b>Ernest Achiver</b> and <b>2,323 others</b></p>
+              </div>
+
+              <div class="caption">
+                <p>
+                  <b>Lana Rose</b> Lorem ipsum dolor sit quisquam eius
+                  <span class="harsh-tag">#lifestyle</span>
+                </p>
+              </div>
+              <div class="comments text-muted">View all 277 comments</div>
+            </div>
+
+            <!-- -----end of feed 6 ---------- -->
+            <!-- -------feed 7---------------- -->
+
+            <div class="feed" id="feed-7">
+              <div class="head">
+                <div class="user">
+                  <div class="profile-photo">
+                    <img src="./images/profile-19.jpg" alt="" />
+                  </div>
+                  <div class="info">
+                    <h3>Ama Jackie</h3>
+                    <small>Dubai, 15 MINUTES AGO</small>
+                  </div>
+                </div>
+                <span class="edit">
+                  <i class="fa-solid fa-ellipsis"></i>
+                </span>
+              </div>
+              <div class="photo">
+                <img src="./images/feed-7.jpg" />
+              </div>
+              <div class="action-buttons">
+                <div class="interaction-buttons">
+                  <span><i class="fa-regular fa-heart like-btn"></i></span>
+                  <span><i class="fa-regular fa-comment comment-btn"></i></span>
+                  <span><i class="fa-solid fa-share-nodes share-btn"></i></span>
+                </div>
+                <div class="bookmark">
+                  <span><i class="fa-regular fa-bookmark"></i></span>
+                </div>
+              </div>
+
+              <div class="liked-by">
+                <span><img src="./images/profile-10.jpg" /></span>
+                <span><img src="./images/profile-4.jpg" /></span>
+                <span><img src="./images/profile-15.jpg" /></span>
+                <p>Liked by <b>Ernest Achiver</b> and <b>2,323 others</b></p>
+              </div>
+
+              <div class="caption">
+                <p>
+                  <b>Lana Rose</b> Lorem ipsum dolor sit quisquam eius
+                  <span class="harsh-tag">#lifestyle</span>
+                </p>
+              </div>
+              <div class="comments text-muted">View all 277 comments</div>
+            </div>
+            <!-- -----end of feed 7 ---------- -->
+            <!-- -------feed 8---------------- -->
+
+            <div class="feed" id="feed-8">
+              <div class="head">
+                <div class="user">
+                  <div class="profile-photo">
+                    <img src="./professional images/pprofile-1.png" alt="" />
+                  </div>
+                  <div class="info">
+                    <h3>Microsoft</h3>
+                    <small>Dubai, 15 MINUTES AGO</small>
+                  </div>
+                </div>
+                <span class="edit">
+                  <i class="fa-solid fa-ellipsis"></i>
+                </span>
+              </div>
+              <div class="photo">
+                <img src="./professional images/pfeed-1.jpeg" />
+              </div>
+              <div class="action-buttons">
+                <div class="interaction-buttons">
+                  <span><i class="fa-regular fa-heart like-btn"></i></span>
+                  <span><i class="fa-regular fa-comment comment-btn"></i></span>
+                  <span><i class="fa-solid fa-share-nodes share-btn"></i></span>
+                </div>
+                <div class="bookmark">
+                  <span><i class="fa-regular fa-bookmark"></i></span>
+                </div>
+              </div>
+
+              <div class="liked-by">
+                <span><img src="./professional images/pprofile-2.png" /></span>
+                <span><img src="./professional images/pprofile-3.jpg" /></span>
+                <span><img src="./professional images/pprofile-4.png" /></span>
+                <p>Liked by <b>Ernest Achiver</b> and <b>2,323 others</b></p>
+              </div>
+
+              <div class="caption">
+                <p>
+                  <b>Microsoft</b> Lorem ipsum dolor sit quisquam eius
+                  <span class="harsh-tag">#Microsoft</span>
+                </p>
+              </div>
+              <div class="comments text-muted">View all 277 comments</div>
+            </div>
+            <!-- -----end of feed 8 ---------- -->
+            <!-- -------feed 9---------------- -->
+            <div class="feed" id="feed-9">
+              <div class="head">
+                <div class="user">
+                  <div class="profile-photo">
+                    <img src="./professional images/pprofile-2.png" alt="" />
+                  </div>
+                  <div class="info">
+                    <h3>Deliotte</h3>
+                    <small>Miami, 2 HOURS AGO</small>
+                  </div>
+                </div>
+                <span class="edit">
+                  <i class="fa-solid fa-ellipsis"></i>
+                </span>
+              </div>
+              <div class="photo">
+                <img src="./professional images/pfeed-2.jpeg" />
+              </div>
+              <div class="action-buttons">
+                <div class="interaction-buttons">
+                  <span><i class="fa-regular fa-heart like-btn"></i></span>
+                  <span><i class="fa-regular fa-comment comment-btn"></i></span>
+                  <span><i class="fa-solid fa-share-nodes share-btn"></i></span>
+                </div>
+                <div class="bookmark">
+                  <span><i class="fa-regular fa-bookmark"></i></span>
+                </div>
+              </div>
+
+              <div class="liked-by">
+                <span><img src="./professional images/pprofile-2.png" /></span>
+                <span><img src="./professional images/pprofile-3.jpg" /></span>
+                <span><img src="./professional images/pprofile-4.png" /></span>
+                <p>Liked by <b>Ernest Achiver</b> and <b>2,323 others</b></p>
+              </div>
+
+              <div class="caption">
+                <p>
+                  <b>Deliotte</b> Lorem ipsum dolor sit quisquam eius
+                  <span class="harsh-tag">#Deliotte</span>
+                </p>
+              </div>
+              <div class="comments text-muted">View all 277 comments</div>
+            </div>
+
+            <!-- -----end of feed 9 ---------- -->
+            <!-- -------feed 10  ---------------- -->
+
+            <div class="feed" id="feed-10">
+              <div class="head">
+                <div class="user">
+                  <div class="profile-photo">
+                    <img src="./professional images/pprofile-3.jpg" alt="" />
+                  </div>
+                  <div class="info">
+                    <h3>Infosys</h3>
+                    <small>Dubai, 1 MINUTES AGO</small>
+                  </div>
+                </div>
+                <span class="edit">
+                  <i class="fa-solid fa-ellipsis"></i>
+                </span>
+              </div>
+              <div class="photo">
+                <img src="./professional images/pfeed-3.jpeg" />
+              </div>
+              <div class="action-buttons">
+                <div class="interaction-buttons">
+                  <span><i class="fa-regular fa-heart like-btn"></i></span>
+                  <span><i class="fa-regular fa-comment comment-btn"></i></span>
+                  <span><i class="fa-solid fa-share-nodes share-btn"></i></span>
+                </div>
+                <div class="bookmark">
+                  <span><i class="fa-regular fa-bookmark"></i></span>
+                </div>
+              </div>
+
+              <div class="liked-by">
+                <span><img src="./professional images/pprofile-2.png" /></span>
+                <span><img src="./professional images/pprofile-3.jpg" /></span>
+                <span><img src="./professional images/pprofile-4.png" /></span>
+                <p>Liked by <b>Ernest Achiver</b> and <b>2,323 others</b></p>
+              </div>
+
+              <div class="caption">
+                <p>
+                  <b>Infosys</b> Lorem ipsum dolor sit quisquam eius
+                  <span class="harsh-tag">#Infosys</span>
+                </p>
+              </div>
+              <div class="comments text-muted">View all 277 comments</div>
+            </div>
+
+            <!-- -----end of feed 10 ---------- -->
+            <!-- -------feed 11 ---------------- -->
+
+            <div class="feed" id="feed-11">
+              <div class="head">
+                <div class="user">
+                  <div class="profile-photo">
+                    <img src="./professional images/pprofile-4.png" alt="" />
+                  </div>
+                  <div class="info">
+                    <h3>Nvidia</h3>
+                    <small>Dubai, 15 MINUTES AGO</small>
+                  </div>
+                </div>
+                <span class="edit">
+                  <i class="fa-solid fa-ellipsis"></i>
+                </span>
+              </div>
+              <div class="photo">
+                <img src="./professional images/pfeed-4.jpeg" />
+              </div>
+              <div class="action-buttons">
+                <div class="interaction-buttons">
+                  <span><i class="fa-regular fa-heart like-btn"></i></span>
+                  <span><i class="fa-regular fa-comment comment-btn"></i></span>
+                  <span><i class="fa-solid fa-share-nodes share-btn"></i></span>
+                </div>
+                <div class="bookmark">
+                  <span><i class="fa-regular fa-bookmark"></i></span>
+                </div>
+              </div>
+
+              <div class="liked-by">
+                <span><img src="./professional images/pprofile-2.png" /></span>
+                <span><img src="./professional images/pprofile-3.jpg" /></span>
+                <span><img src="./professional images/pprofile-4.png" /></span>
+                <p>Liked by <b>Ernest Achiver</b> and <b>2,323 others</b></p>
+              </div>
+
+              <div class="caption">
+                <p>
+                  <b>Nvidia</b> Lorem ipsum dolor sit quisquam eius
+                  <span class="harsh-tag">#Nvidia</span>
+                </p>
+              </div>
+              <div class="comments text-muted">View all 277 comments</div>
+            </div>
+
+            <!-- -----end of feed 11 ---------- -->
+            <!-- -------feed 12 ---------------- -->
+
+            <div class="feed" id="feed-12">
+              <div class="head">
+                <div class="user">
+                  <div class="profile-photo">
+                    <img src="./professional images/pprofile-5.png" alt="" />
+                  </div>
+                  <div class="info">
+                    <h3>Google</h3>
+                    <small>Dubai, 15 MINUTES AGO</small>
+                  </div>
+                </div>
+                <span class="edit">
+                  <i class="fa-solid fa-ellipsis"></i>
+                </span>
+              </div>
+              <div class="photo">
+                <img src="./professional images/pfeed-5.jpg" />
+              </div>
+              <div class="action-buttons">
+                <div class="interaction-buttons">
+                  <span><i class="fa-regular fa-heart like-btn"></i></span>
+                  <span><i class="fa-regular fa-comment comment-btn"></i></span>
+                  <span><i class="fa-solid fa-share-nodes share-btn"></i></span>
+                </div>
+                <div class="bookmark">
+                  <span><i class="fa-regular fa-bookmark"></i></span>
+                </div>
+              </div>
+
+              <div class="liked-by">
+                <span><img src="./professional images/pprofile-2.png" /></span>
+                <span><img src="./professional images/pprofile-3.jpg" /></span>
+                <span><img src="./professional images/pprofile-4.png" /></span>
+                <p>Liked by <b>Ernest Achiver</b> and <b>2,323 others</b></p>
+              </div>
+
+              <div class="caption">
+                <p>
+                  <b>Google</b> Lorem ipsum dolor sit quisquam eius
+                  <span class="harsh-tag">#Google</span>
+                </p>
+              </div>
+              <div class="comments text-muted">View all 277 comments</div>
+            </div>
+
+            <!-- -----end of feed 12 ---------- -->
+            <!-- -------feed 13 ---------------- -->
+
+            <div class="feed" id="feed-13">
+              <div class="head">
+                <div class="user">
+                  <div class="profile-photo">
+                    <img src="./professional images/pprofile-6.png" alt="" />
+                  </div>
+                  <div class="info">
+                    <h3>Linkedin</h3>
+                    <small>Dubai, 15 MINUTES AGO</small>
+                  </div>
+                </div>
+                <span class="edit">
+                  <i class="fa-solid fa-ellipsis"></i>
+                </span>
+              </div>
+              <div class="photo">
+                <img src="./professional images/pfeed-6.jpg" />
+              </div>
+              <div class="action-buttons">
+                <div class="interaction-buttons">
+                  <span><i class="fa-regular fa-heart like-btn"></i></span>
+                  <span><i class="fa-regular fa-comment comment-btn"></i></span>
+                  <span><i class="fa-solid fa-share-nodes share-btn"></i></span>
+                </div>
+                <div class="bookmark">
+                  <span><i class="fa-regular fa-bookmark"></i></span>
+                </div>
+              </div>
+
+              <div class="liked-by">
+                <span><img src="./professional images/pprofile-2.png" /></span>
+                <span><img src="./professional images/pprofile-3.jpg" /></span>
+                <span><img src="./professional images/pprofile-4.png" /></span>
+                <p>Liked by <b>Ernest Achiver</b> and <b>2,323 others</b></p>
+              </div>
+
+              <div class="caption">
+                <p>
+                  <b>Linkedin</b> Lorem ipsum dolor sit quisquam eius
+                  <span class="harsh-tag">#Linkedin</span>
+                </p>
+              </div>
+              <div class="comments text-muted">View all 277 comments</div>
+            </div>
+
+            <!-- -----end of feed 13 ---------- -->
+            <!-- -------feed 14---------------- -->
+
+            <div class="feed" id="feed-14">
+              <div class="head">
+                <div class="user">
+                  <div class="profile-photo">
+                    <img src="./professional images/pprofile-7.png" alt="" />
+                  </div>
+                  <div class="info">
+                    <h3>MJCET</h3>
+                    <small>Dubai, 15 MINUTES AGO</small>
+                  </div>
+                </div>
+                <span class="edit">
+                  <i class="fa-solid fa-ellipsis"></i>
+                </span>
+              </div>
+              <div class="photo">
+                <img src="./professional images/pfeed-7.jpeg" />
+              </div>
+              <div class="action-buttons">
+                <div class="interaction-buttons">
+                  <span><i class="fa-regular fa-heart like-btn"></i></span>
+                  <span><i class="fa-regular fa-comment comment-btn"></i></span>
+                  <span><i class="fa-solid fa-share-nodes share-btn"></i></span>
+                </div>
+                <div class="bookmark">
+                  <span><i class="fa-regular fa-bookmark"></i></span>
+                </div>
+              </div>
+
+              <div class="liked-by">
+                <span><img src="./professional images/pprofile-2.png" /></span>
+                <span><img src="./professional images/pprofile-3.jpg" /></span>
+                <span><img src="./professional images/pprofile-4.png" /></span>
+                <p>Liked by <b>Ernest Achiver</b> and <b>2,323 others</b></p>
+              </div>
+
+              <div class="caption">
+                <p>
+                  <b>MJCET</b> Lorem ipsum dolor sit quisquam eius
+                  <span class="harsh-tag">#MJCET</span>
+                </p>
+              </div>
+              <div class="comments text-muted">View all 277 comments</div>
+            </div>
+            <!-- -----END OF FEED 14 ---------- -->
+            <!-- ------------END OF FEED------------ -->
+          </div>
+          <!-- ------------END OF FEEDS--------- -->
+        </div>
+
+        <!-- ==============END OF MIDDLE============= -->
+
+        <!-- ----------------RIGHT--------------- -->
+        <div class="right">
+          <div class="messages">
+            <div class="heading">
+              <h4>messages</h4>
+              <i class="fa-regular fa-pen-to-square"></i>
+            </div>
+            <!-- ----------------SEARCH BAR--------------- -->
+            <div class="search-bar">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input
+                type="search"
+                placeholder="Search messages"
+                id="message-search"
+              />
+            </div>
+            <!-- -------------MESSAGES CATEGORY-------------- -->
+            <div class="category">
+              <h6 class="active">Primary</h6>
+              <h6>General</h6>
+              <h6 class="message-requests">Request(7)</h6>
+            </div>
+            <!-- --------------MESSAGE------------ -->
+            <div class="message">
+              <div class="profile-photo">
+                <img src="./images/profile-2.jpg" />
+              </div>
+              <div class="message-body">
+                <h5>Edem Quist</h5>
+                <p class="text-muted">Just woke up bruh</p>
+              </div>
+            </div>
+
+            <div class="message">
+              <div class="profile-photo">
+                <img src="./images/profile-3.jpg" />
+              </div>
+              <div class="message-body">
+                <h5>Franco Deila</h5>
+                <p class="text-muted">Recieved bruh. Thanks</p>
+              </div>
+            </div>
+
+            <div class="message">
+              <div class="profile-photo">
+                <img src="./images/profile-4.jpg" />
+                <div class="active"></div>
+              </div>
+              <div class="message-body">
+                <h5>Jane Doe</h5>
+                <p class="text-bold">ok</p>
+              </div>
+            </div>
+
+            <div class="message">
+              <div class="profile-photo">
+                <img src="./images/profile-5.jpg" />
+              </div>
+              <div class="message-body">
+                <h5>Daniella Jackson</h5>
+                <p class="text-bold">2 new messages</p>
+              </div>
+            </div>
+
+            <div class="message">
+              <div class="profile-photo">
+                <img src="./images/profile-6.jpg" />
+              </div>
+              <div class="message-body">
+                <h5>Juliet Makarey</h5>
+                <p class="text-muted">lol u right</p>
+              </div>
+            </div>
+
+            <div class="message">
+              <div class="profile-photo">
+                <img src="./images/profile-7.jpg" />
+                <div class="active"></div>
+              </div>
+              <div class="message-body">
+                <h5>Chantel Msiza</h5>
+                <p class="text-bold">Birthday Tomorrow!</p>
+              </div>
+            </div>
+          </div>
+          <!-- -------------END OF MESSAGES----------- -->
+
+          <!-- --------------FRIEND REQUESTS--------------- -->
+          <div class="friend-requests">
+            <h4>Requests</h4>
+            <div class="request">
+              <div class="info">
+                <div class="profile-photo">
+                  <img src="./images/profile-13.jpg" />
+                </div>
+                <div>
+                  <h5>Hajia Bintu</h5>
+                  <p class="text-muted">8 mutual friends</p>
+                </div>
+              </div>
+
+              <div class="action">
+                <button class="btn btn-primary">Accept</button>
+                <button class="btn">Decline</button>
+              </div>
+            </div>
+
+            <div class="request">
+              <div class="info">
+                <div class="profile-photo">
+                  <img src="./images/profile-9.jpg" />
+                </div>
+                <div>
+                  <h5>Jackline Mensah</h5>
+                  <p class="text-muted">2 mutual friends</p>
+                </div>
+              </div>
+
+              <div class="action">
+                <button class="btn btn-primary">Accept</button>
+                <button class="btn">Decline</button>
+              </div>
+            </div>
+
+            <div class="request">
+              <div class="info">
+                <div class="profile-photo">
+                  <img src="./images/profile-10.jpg" />
+                </div>
+                <div>
+                  <h5>Jennifer Lawrence</h5>
+                  <p class="text-muted">19 mutual friends</p>
+                </div>
+              </div>
+
+              <div class="action">
+                <button class="btn btn-primary">Accept</button>
+                <button class="btn">Decline</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- =============END OF RIGHT=============== -->
+      </div>
+    </main>
+    <!-- ======================Theme Customization===================== -->
+    <div class="customize-theme">
+      <div class="card">
+        <h2>Customize your view</h2>
+        <p class="text-muted">Manage your font size, color, and background.</p>
+        <!-- ---------font sizes--------- -->
+        <div class="font-size">
+          <h4>Font Size</h4>
+          <div>
+            <h6>Aa</h6>
+            <div class="choose-size">
+              <span class="font-size-1"></span>
+              <span class="font-size-2"></span>
+              <span class="font-size-3 active"></span>
+              <span class="font-size-4"></span>
+              <span class="font-size-5"></span>
+            </div>
+            <h3>Aa</h3>
+          </div>
+        </div>
+
+        <!-- --------primary colors---------- -->
+        <div class="color">
+          <h4>Color</h4>
+          <div class="choose-color">
+            <span class="color-1 active"></span>
+            <span class="color-2"></span>
+            <span class="color-3"></span>
+            <span class="color-4"></span>
+            <span class="color-5"></span>
+          </div>
+        </div>
+
+        <!-- -------------background colors------------ -->
+        <div class="background">
+          <h4>Background</h4>
+          <div class="choose-big">
+            <div class="bg-1">
+              <span></span>
+              <h5 for="bg-1">Light</h5>
+            </div>
+
+            <div class="bg-2">
+              <span></span>
+              <h5 for="bg-2">Dim</h5>
+            </div>
+
+            <div class="bg-3">
+              <span></span>
+              <h5 for="bg-3">Lights Out</h5>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- COMMENT POPUP -->
+    <div class="comment-popup">
+      <div class="comment-box">
+        <h3>Comments</h3>
+
+        <div class="comments-list"></div>
+
+        <div class="comment-input">
+          <input
+            type="text"
+            id="commentInput"
+            placeholder="Write a comment..."
+          />
+          <button id="sendComment">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHARE POPUP -->
+    <div class="share-popup">
+      <div class="share-box">
+        <h3>Share Post</h3>
+
+        <button id="copyLink">📋 Copy Link</button>
+        <button id="whatsappShare">🟢 Share to WhatsApp</button>
+        <button id="viewPost">📍 View Original Post</button>
+      </div>
+    </div>
+
+    <!-- full screen image -->
+    <div class="image-modal" id="imageModal">
+      <span class="close-modal">&times;</span>
+      <img class="modal-content" id="modalImg" />
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
